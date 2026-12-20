@@ -52,10 +52,10 @@ jobs:
           
       - name: Fetch latest resume
         run: |
-          curl -fsSL https://raw.githubusercontent.com/GarrettBeatty/resume/master/GarrettBeattyResume.pdf -o /tmp/resume.pdf \
-            && head -c 4 /tmp/resume.pdf | grep -q '%PDF' \
-            && mv /tmp/resume.pdf public/GarrettBeattyResume.pdf \
-            || echo "Could not fetch latest resume; using the committed copy"
+          mkdir -p public
+          curl -fsSL https://raw.githubusercontent.com/GarrettBeatty/resume/master/GarrettBeattyResume.pdf -o /tmp/resume.pdf
+          head -c 4 /tmp/resume.pdf | grep -q '%PDF'
+          mv /tmp/resume.pdf public/GarrettBeattyResume.pdf
 
       - name: Install dependencies
         run: npm install
