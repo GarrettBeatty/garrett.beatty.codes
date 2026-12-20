@@ -1,7 +1,12 @@
 {
   "name": "garrett-beatty-codes",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // The resume is fetched live by the Worker, never from the build output
+    "run_worker_first": ["/GarrettBeattyResume.pdf"]
+  },
+  "observability": { "enabled": true }
 }
