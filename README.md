@@ -39,6 +39,10 @@ npm run build
 npm run preview
 ```
 
+## Deployment
+
+Hosted on Cloudflare Workers (static assets). Pushes to `master` are built and deployed by Cloudflare Workers Builds. The resume at `/GarrettBeattyResume.pdf` is fetched live from the [resume repo](https://github.com/GarrettBeatty/resume) by [worker/index.js](worker/index.js) and cached for an hour, so resume updates need no redeploy.
+
 ## License
 
 MIT License - See LICENSE file for details
