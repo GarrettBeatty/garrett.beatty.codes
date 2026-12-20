@@ -46,4 +46,4 @@ coverage/
 .cache/
 .mf/
 .rollup.cache/
-tsconfig.tsbuildinfo 
+tsconfig.tsbuildinfo public/GarrettBeattyResume.pdf
