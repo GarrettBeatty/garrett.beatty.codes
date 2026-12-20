@@ -16,6 +16,11 @@ on:
   push:
     branches:
       - master
+  # Rebuild daily so the site picks up resume updates from the resume repo
+  schedule:
+    - cron: "17 9 * * *"
+  # Allows manual runs from the Actions tab (e.g. right after updating the resume)
+  workflow_dispatch:
 
 # Environment variables available to all jobs and steps in this workflow
 env:
@@ -32,7 +37,7 @@ jobs:
     permissions:
       contents: read # for actions/checkout to fetch code
       pull-requests: write # for Azure/static-web-apps-deploy to comment on PRs
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    if: github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.action != 'closed')
     runs-on: ubuntu-latest
     name: Build and Deploy Job
     steps:
@@ -45,6 +50,13 @@ jobs:
         with:
           node-version: '18'
           
+      - name: Fetch latest resume
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/GarrettBeatty/resume/master/GarrettBeattyResume.pdf -o /tmp/resume.pdf \
+            && head -c 4 /tmp/resume.pdf | grep -q '%PDF' \
+            && mv /tmp/resume.pdf public/GarrettBeattyResume.pdf \
+            || echo "Could not fetch latest resume; using the committed copy"
+
       - name: Install dependencies
         run: npm install
         
