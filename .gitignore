@@ -48,3 +48,6 @@ coverage/
 .rollup.cache/
 tsconfig.tsbuildinfo
 public/GarrettBeattyResume.pdf
+
+# Wrangler local state
+.wrangler/
